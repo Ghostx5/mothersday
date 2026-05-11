@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Happy Mother's Day</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+      background: #fff9f4;
+      font-family: 'Palatino Linotype', Georgia, serif
+    }
+
+    .petals {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden
+    }
+
+    .petal {
+      position: absolute;
+      border-radius: 50% 0 50% 0;
+      opacity: 0;
+      animation: petalFall linear infinite
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translateY(-30px) rotate(0deg);
+        opacity: 0
+      }
+
+      10% {
+        opacity: .6
+      }
+
+      90% {
+        opacity: .3
+      }
+
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0
+      }
+    }
+
+    .slides {
+      width: 100%;
+      height: 100%;
+      position: relative
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 5vw, 3rem) clamp(1rem, 4vw, 2rem);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s ease, transform .8s ease;
+      pointer-events: none;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all
+    }
+
+    .tag {
+      font-size: clamp(9px, 2.5vw, 11px);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #c9847a;
+      margin-bottom: clamp(.6rem, 2vw, 1.2rem)
+    }
+
+    h1 {
+      font-size: clamp(2rem, 8vw, 4.5rem);
+      color: #3d2314;
+      text-align: center;
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: .8rem
+    }
+
+    h1 em {
+      color: #c9847a;
+      font-style: italic
+    }
+
+    .subtitle {
+      font-size: clamp(.9rem, 3vw, 1.1rem);
+      color: #7a5c4f;
+      text-align: center;
+      font-style: italic;
+      max-width: 380px;
+      line-height: 1.7
+    }
+
+    .card {
+      background: #fff;
+      border: .5px solid #f0d5c8;
+      border-radius: 20px;
+      padding: clamp(1.2rem, 5vw, 2.2rem) clamp(1.2rem, 5vw, 2.5rem);
+      text-align: center;
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 120px;
+      height: 120px;
+      background: #fde8e0;
+      border-radius: 50%;
+      z-index: 0
+    }
+
+    .icon {
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      margin-bottom: .7rem;
+      position: relative;
+      z-index: 1;
+      animation: pulse 2s ease-in-out infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.08)
+      }
+    }
+
+    .stat-num {
+      font-size: clamp(2.5rem, 10vw, 4.5rem);
+      font-weight: 700;
+      color: #c9847a;
+      line-height: 1;
+      margin-bottom: .3rem;
+      position: relative;
+      z-index: 1
+    }
+
+    .stat-label {
+      font-size: clamp(.85rem, 2.8vw, 1rem);
+      color: #7a5c4f;
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+      line-height: 1.5
+    }
+
+    .stat-sub {
+      margin-top: .5rem;
+      font-size: clamp(.72rem, 2vw, .85rem);
+      color: #bfa398;
+      font-family: Georgia, serif;
+      letter-spacing: .3px;
+      position: relative;
+      z-index: 1
+    }
+
+    .milestone-num {
+      font-size: clamp(3.5rem, 14vw, 6rem);
+      font-weight: 700;
+      color: #c9847a;
+      line-height: 1
+    }
+
+    .milestone-label {
+      font-size: clamp(.85rem, 3vw, 1.1rem);
+      color: #7a5c4f;
+      font-style: italic;
+      margin-top: .5rem;
+      line-height: 1.6
+    }
+
+    .milestone-bar {
+      margin: 1rem auto 0;
+      width: 80%;
+      height: 6px;
+      background: #f0d5c8;
+      border-radius: 99px;
+      overflow: hidden
+    }
+
+    .milestone-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #e8a090, #c9847a);
+      width: 0;
+      transition: width 1.4s cubic-bezier(.34, 1.56, .64, 1);
+      border-radius: 99px
+    }
+
+    .hearts-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: .8rem
+    }
+
+    .heart-star {
+      font-size: .75rem;
+      color: #c9847a;
+      opacity: 0;
+      transition: opacity .2s
+    }
+
+    .traits {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 360px
+    }
+
+    .trait-row {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .trait-label {
+      font-size: clamp(.8rem, 2.5vw, .95rem);
+      color: #3d2314;
+      min-width: clamp(100px, 30vw, 130px);
+      font-style: italic
+    }
+
+    .trait-bar-bg {
+      flex: 1;
+      height: 7px;
+      background: #f0d5c8;
+      border-radius: 99px;
+      overflow: hidden
+    }
+
+    .trait-bar {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #e8a090, #c9847a);
+      width: 0;
+      transition: width 1.2s cubic-bezier(.34, 1.56, .64, 1)
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(8px, 2vw, 12px);
+      width: 100%;
+      max-width: min(500px, 95vw);
+      margin: 0 auto
+    }
+
+    @media (max-width: 400px) {
+      .photo-grid {
+        grid-template-columns: 1fr 1fr;
+        max-width: 320px;
+      }
+    }
+
+    .photo-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 1/1;
+      background: #fff;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 20px rgba(180, 100, 80, .15);
+      transition: transform .4s cubic-bezier(.175, .885, .32, 1.275), box-shadow .4s ease;
+      position: relative;
+      cursor: pointer
+    }
+
+    .photo-frame:hover {
+      transform: scale(1.08) rotate(0deg) !important;
+      z-index: 10;
+      box-shadow: 0 12px 30px rgba(180, 100, 80, .25)
+    }
+
+    .photo-frame:nth-child(3n+1) {
+      transform: rotate(-2deg)
+    }
+
+    .photo-frame:nth-child(3n+2) {
+      transform: rotate(1.5deg);
+      margin-top: 8px
+    }
+
+    .photo-frame:nth-child(3n) {
+      transform: rotate(-1deg);
+      margin-top: -4px
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s ease
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.1)
+    }
+
+    .final-card {
+      background: #fff;
+      border: .5px solid #f0d5c8;
+      border-radius: 20px;
+      padding: clamp(1.5rem, 5vw, 2.5rem) clamp(1.2rem, 4vw, 2rem);
+      width: 100%;
+      max-width: 420px;
+      text-align: center
+    }
+
+    .quote-mark {
+      font-size: clamp(3rem, 10vw, 5rem);
+      line-height: .6;
+      color: #f0d5c8;
+      font-family: Georgia, serif;
+      display: block;
+      margin-bottom: .7rem
+    }
+
+    .final-text {
+      font-size: clamp(.95rem, 3vw, 1.15rem);
+      color: #3d2314;
+      line-height: 1.8;
+      font-style: italic
+    }
+
+    .names-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: .8rem;
+      flex-wrap: wrap
+    }
+
+    .name-chip {
+      background: #fde8e0;
+      color: #a05a4a;
+      border-radius: 99px;
+      padding: 4px 14px;
+      font-size: clamp(.72rem, 2.2vw, .82rem);
+      font-family: Georgia, serif;
+      letter-spacing: .5px
+    }
+
+    .final-sig {
+      margin-top: 1rem;
+      font-size: clamp(.8rem, 2.5vw, .95rem);
+      color: #c9847a;
+      letter-spacing: 1px;
+      font-family: Georgia, serif
+    }
+
+    .btn {
+      margin-top: clamp(1.5rem, 4vw, 2.5rem);
+      background: #c9847a;
+      color: #fff;
+      border: none;
+      border-radius: 99px;
+      padding: clamp(.7rem, 3vw, .85rem) clamp(1.5rem, 5vw, 2.4rem);
+      font-family: Georgia, serif;
+      font-size: clamp(.9rem, 3vw, 1rem);
+      cursor: pointer;
+      letter-spacing: .5px;
+      transition: background .2s, transform .15s;
+      font-style: italic;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    .btn:active {
+      transform: scale(.97)
+    }
+
+    .btn.ghost {
+      background: #fff;
+      color: #c9847a;
+      border: .5px solid #f0d5c8
+    }
+
+    .nav-dots {
+      position: fixed;
+      bottom: max(16px, env(safe-area-inset-bottom, 16px));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 100
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e8c4b8;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background .3s, transform .3s;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    .dot.active {
+      background: #c9847a;
+      transform: scale(1.4)
+    }
+
+    .heart-burst {
+      position: fixed;
+      font-size: 1.4rem;
+      animation: hFloat 2s ease-out forwards;
+      pointer-events: none;
+      color: #c9847a;
+      z-index: 999
+    }
+
+    @keyframes hFloat {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1)
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-80px) scale(1.4)
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="petals" id="petals"></div>
+  <div class="slides">
+
+    <div class="slide active" id="s0">
+      <div class="tag">Happy Mother's Day</div>
+      <h1>This one's<br>for <em>you,</em><br>Mom.</h1>
+      <p class="subtitle">A little something we made, just to show how much you mean to us.</p>
+      <button class="btn" onclick="go(1)">Open your gift &rarr;</button>
+    </div>
+
+    <div class="slide" id="s1">
+      <div class="tag">Chapter 1 &middot; The Numbers</div>
+      <div class="card">
+        <div class="icon">🌸</div>
+        <div class="stat-num" id="c-years">0</div>
+        <div class="stat-label">years of being the strongest<br>woman we know</div>
+        <div class="stat-sub">and counting&hellip;</div>
+      </div>
+      <button class="btn" onclick="go(2)">Keep going &rarr;</button>
+    </div>
+
+    <div class="slide" id="s2">
+      <div class="tag">Chapter 2 &middot; Our Mom</div>
+      <div class="card">
+        <div class="icon">👩‍👧‍👦</div>
+        <div class="milestone-num" id="c-mom">0</div>
+        <div class="milestone-label">years of being our Mom<br><span style="font-size:.82rem;color:#bfa398">every single
+            one has counted</span></div>
+        <div class="milestone-bar">
+          <div class="milestone-fill" id="mom-bar"></div>
+        </div>
+        <div class="hearts-row" id="hearts-row"></div>
+      </div>
+      <button class="btn" onclick="go(3)">There's more &rarr;</button>
+    </div>
+
+    <div class="slide" id="s3">
+      <div class="tag">Chapter 3 &middot; Meals Made</div>
+      <div class="card">
+        <div class="icon">🍽️</div>
+        <div class="stat-num" id="c-meals">0</div>
+        <div class="stat-label">meals made with love<br><span style="font-size:.78rem;color:#bfa398">(and a little bit
+            of magic)</span></div>
+        <div class="stat-sub">&approx; 3 meals &times; 365 days &times; 44 years</div>
+      </div>
+      <button class="btn" onclick="go(4)">One more &rarr;</button>
+    </div>
+
+    <div class="slide" id="s4">
+      <div class="tag">Chapter 4 &middot; Hugs Given</div>
+      <div class="card">
+        <div class="icon">🤗</div>
+        <div class="stat-num" id="c-hugs">0</div>
+        <div class="stat-label">hugs given<br><span style="font-size:.78rem;color:#bfa398">(we counted every single
+            one)</span></div>
+        <div class="stat-sub">&approx; 5 hugs &times; 365 &times; 3 kids &times; 17 years</div>
+      </div>
+      <button class="btn" onclick="go(5)">And also &rarr;</button>
+    </div>
+
+    <div class="slide" id="s5">
+      <div class="tag">Chapter 5 &middot; Sleepless Nights</div>
+      <div class="card">
+        <div class="icon">🌙</div>
+        <div class="stat-num" id="c-nights">0</div>
+        <div class="stat-label">sleepless nights<br>keeping us safe &amp; warm</div>
+        <div class="stat-sub">you made every one worth it</div>
+      </div>
+      <button class="btn" onclick="go(6)">Who you are &rarr;</button>
+    </div>
+
+    <div class="slide" id="s6">
+      <div class="tag">Chapter 6 &middot; Your Qualities</div>
+      <h1 style="font-size:clamp(1.6rem,6vw,3rem);margin-bottom:1.5rem">Your top<br><em>qualities</em></h1>
+      <div class="traits">
+        <div class="trait-row"><span class="trait-label">Strong &amp; resilient</span>
+          <div class="trait-bar-bg">
+            <div class="trait-bar" data-w="97"></div>
+          </div>
+        </div>
+        <div class="trait-row"><span class="trait-label">Warm &amp; nurturing</span>
+          <div class="trait-bar-bg">
+            <div class="trait-bar" data-w="100"></div>
+          </div>
+        </div>
+        <div class="trait-row"><span class="trait-label">Unconditional love</span>
+          <div class="trait-bar-bg">
+            <div class="trait-bar" data-w="100"></div>
+          </div>
+        </div>
+        <div class="trait-row"><span class="trait-label">Patience</span>
+          <div class="trait-bar-bg">
+            <div class="trait-bar" data-w="94"></div>
+          </div>
+        </div>
+        <div class="trait-row"><span class="trait-label">Wisdom</span>
+          <div class="trait-bar-bg">
+            <div class="trait-bar" data-w="99"></div>
+          </div>
+        </div>
+      </div>
+      <button class="btn" style="margin-top:1.5rem" onclick="go(7)">Our memories &rarr;</button>
+    </div>
+
+    <div class="slide" id="s7">
+      <div class="tag">Chapter 7 &middot; Favourite Moments</div>
+      <h1 style="font-size:clamp(1.4rem,5vw,2.6rem);margin-bottom:1.2rem">A few of our<br><em>favourite moments</em>
+      </h1>
+      <div class="photo-grid">
+        <div class="photo-frame"><img src="mom_1.jpg" alt="Mom 1" loading="lazy"></div>
+        <div class="photo-frame"><img src="mom_2.jpg" alt="Mom 2" loading="lazy"></div>
+        <div class="photo-frame"><img src="mom_3.jpg" alt="Mom 3" loading="lazy"></div>
+        <div class="photo-frame"><img src="mom_4.jpg" alt="Mom 4" loading="lazy"></div>
+        <div class="photo-frame"><img src="mom_5.jpg" alt="Mom 5" loading="lazy"></div>
+        <div class="photo-frame"><img src="mom_6.jpg" alt="Mom 6" loading="lazy"></div>
+        <div class="photo-frame"><img src="mom_7.jpg" alt="Mom 7" loading="lazy"></div>
+        <div class="photo-frame"><img src="mom_8.jpg" alt="Mom 8" loading="lazy"></div>
+        <div class="photo-frame"><img src="mom_9.jpg" alt="Mom 9" loading="lazy"></div>
+        <div class="photo-frame"><img src="mom_10.jpg" alt="Mom 10" loading="lazy"></div>
+        <div class="photo-frame"><img src="mom_11.jpg" alt="Mom 11" loading="lazy"></div>
+        <div class="photo-frame"><img src="mom_12.jpg" alt="Mom 12" loading="lazy"></div>
+      </div>
+      <button class="btn" onclick="go(8)">The message &rarr;</button>
+    </div>
+
+    <div class="slide" id="s8">
+      <div class="tag">From us, to you</div>
+      <div class="final-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="final-text">No matter the day, we know you love us, and we all love you back.</p>
+        <div class="names-row">
+          <span class="name-chip">Vijay</span>
+          <span class="name-chip">Ajith</span>
+          <span class="name-chip">Trisha</span>
+        </div>
+        <div class="final-sig">Happy Mother&rsquo;s Day, Mom ♥</div>
+      </div>
+      <button class="btn ghost" style="margin-top:1.5rem" onclick="burstHearts(event)">Send her love 💗</button>
+    </div>
+
+  </div>
+  <div class="nav-dots" id="nav-dots"></div>
+  <script>
+    let cur = 0, total = 9;
+    function mkPetals() {
+      const c = document.getElementById('petals'), cols = ['#f7c5b5', '#fde8e0', '#e8a090', '#fbd5c5'];
+      for (let i = 0; i < 16; i++) { const p = document.createElement('div'); p.className = 'petal'; p.style.cssText = `left:${Math.random() * 100}%;background:${cols[Math.floor(Math.random() * cols.length)]};animation-duration:${6 + Math.random() * 8}s;animation-delay:${Math.random() * 8}s;width:${8 + Math.random() * 10}px;height:${12 + Math.random() * 14}px`; c.appendChild(p) }
+    }
+    function mkDots() {
+      const nav = document.getElementById('nav-dots');
+      for (let i = 0; i < total; i++) { const d = document.createElement('button'); d.className = 'dot' + (i === 0 ? ' active' : ''); d.onclick = () => go(i); nav.appendChild(d) }
+    }
+    function updDots() { document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === cur)) }
+    function count(id, target, dur) {
+      const el = document.getElementById(id); if (!el) return;
+      let st = null;
+      (function step(ts) { if (!st) st = ts; const p = Math.min((ts - st) / dur, 1), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.floor(e * target).toLocaleString(); if (p < 1) requestAnimationFrame(step) })(performance.now());
+    }
+    function animMom() {
+      count('c-mom', 17, 1400);
+      setTimeout(() => {
+        const bar = document.getElementById('mom-bar'); if (bar) bar.style.width = '100%';
+        const row = document.getElementById('hearts-row'); if (!row) return;
+        row.innerHTML = '';
+        for (let i = 0; i < 17; i++) { const s = document.createElement('span'); s.className = 'heart-star'; s.textContent = '♥'; row.appendChild(s); setTimeout(() => s.style.opacity = '1', i * 70) }
+      }, 400);
+    }
+    function animBars() { document.querySelectorAll('.trait-bar').forEach(b => setTimeout(() => b.style.width = b.dataset.w + '%', 300)) }
+    function onEnter(i) {
+      if (i === 1) count('c-years', 44, 1500);
+      if (i === 2) animMom();
+      if (i === 3) count('c-meals', 49275, 2000);
+      if (i === 4) count('c-hugs', 93075, 2000);
+      if (i === 5) count('c-nights', 6205, 1800);
+      if (i === 6) animBars();
+    }
+    function go(idx) {
+      if (idx === cur) return;
+      const slides = document.querySelectorAll('.slide');
+      slides[cur].classList.remove('active');
+      cur = idx; slides[cur].classList.add('active');
+      onEnter(cur); updDots();
+    }
+    function burstHearts(e) {
+      const r = e.currentTarget.getBoundingClientRect();
+      for (let i = 0; i < 10; i++) { setTimeout(() => { const h = document.createElement('div'); h.className = 'heart-burst'; h.textContent = '♥'; h.style.left = (r.left + Math.random() * r.width - 10) + 'px'; h.style.top = (r.top - 10) + 'px'; h.style.color = ['#c9847a', '#e8a090', '#f7c5b5'][Math.floor(Math.random() * 3)]; document.body.appendChild(h); setTimeout(() => h.remove(), 2000) }, i * 100) }
+    }
+    mkPetals(); mkDots();
+  </script>
+</body>
+
+</html>
